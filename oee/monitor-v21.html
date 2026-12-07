@@ -247,7 +247,7 @@
       });
 
       const latestCheck=rows.map(r=>r.checked_at).filter(Boolean).sort().at(-1);
-      E('syncMeta').textContent=`Última consulta del agente: ${latestCheck ? gtDate(latestCheck) : 'Sin dato'} · Actualiza cada minuto`;
+      E('syncMeta').textContent=`Última consulta del agente: ${latestCheck ? gtDate(latestCheck) : 'Sin dato'} · Actualización automática en pausa`;
       E('statusNote').textContent=showLatest
         ? `${recent} de ${scope.length} máquinas con lectura reciente · Vista del último registro, incluidos datos históricos.`
         : `${recent} de ${scope.length} máquinas con lectura reciente · Vista de las últimas 6 horas.`;
@@ -276,7 +276,6 @@
     E('period').addEventListener('change',render);
     E('machineFilter').addEventListener('change',render);
     load();
-    setInterval(load,60000);
     setInterval(()=>{ if(rows.length) render(); },15000);
   </script>
 </body>
